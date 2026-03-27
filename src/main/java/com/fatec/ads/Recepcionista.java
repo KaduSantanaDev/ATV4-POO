@@ -1,27 +1,15 @@
 package com.fatec.ads;
 
-public class Recepcionista {
-    String nome;
-    String cpf;
-    String telefone;
-    String senha;
+public class Recepcionista extends Funcionario {
+    private String cpf;
 
-    public void acessar(){}
-
-    public String getNome() {
-        return nome;
+    public Recepcionista() {
+        super();
     }
 
-    public void setNome(String nome) {
-        try {
-            if (nome == null || nome.isBlank()) {
-                throw new Exception("Nome inválido");
-            }
-            this.nome = nome;
-        } catch (Exception e) {
-            this.nome = "Não informado";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
+    public Recepcionista(String nome, String cpf, String telefone, String senha) {
+        super(nome, telefone, senha);
+        this.cpf = cpf;
     }
 
     public String getCpf() {
@@ -29,82 +17,36 @@ public class Recepcionista {
     }
 
     public void setCpf(String cpf) {
-        try {
-            if (cpf == null || cpf.isBlank()) {
-                throw new Exception("CPF inválido");
-            }
-            this.cpf = cpf;
-        } catch (Exception e) {
-            this.cpf = "000.000.000-00";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
+        this.cpf = cpf;
     }
 
-    public String getTelefone() {
-        return telefone;
-    }
-
-    public void setTelefone(String telefone) {
-        try {
-            if (telefone == null || telefone.isBlank()) {
-                throw new Exception("Telefone inválido");
-            }
-            this.telefone = telefone;
-        } catch (Exception e) {
-            this.telefone = "(00)0000-0000";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-
-    public void setSenha(String senha) {
-        try {
-            if (senha == null || senha.isBlank()) {
-                throw new Exception("Senha inválida");
-            }
-            this.senha = senha;
-        } catch (Exception e) {
-            this.senha = "1234";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
-    }
-
-    public Recepcionista(String nome, String cpf, String telefone, String senha) {
-        try {
-            setNome(nome);
-            setCpf(cpf);
-            setTelefone(telefone);
-            setSenha(senha);
-        } catch (Exception e) {
-            this.nome = "Não informado";
-            this.cpf = "000.000.000-00";
-            this.telefone = "(00)0000-0000";
-            this.senha = "1234";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
-    }
-
-    public Recepcionista() {
-        try {
-            this.nome = "Não informado";
-            this.cpf = "000.000.000-00";
-            this.telefone = "(00)0000-0000";
-            this.senha = "1234";
-        } catch (Exception e) {
-            this.nome = "Não informado";
-            this.cpf = "000.000.000-00";
-            this.telefone = "(00)0000-0000";
-            this.senha = "1234";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
-    }
-
+    @Override
     public void mostrar() {
-        var s = "Recepcionista [getNome()=" + getNome() + ", getCpf()=" + getCpf() + ", getTelefone()=" + getTelefone()
-                + ", getSenha()=" + getSenha() + "]";
-        System.out.println(s);
+        System.out.println("Recepcionista [getNome()=" + getNome() +
+                ", getCpf()=" + getCpf() +
+                ", getTelefone()=" + getTelefone() +
+                ", getSenha()=" + getSenha() + "]");
+    }
+
+    public Agenda marcarAgenda() throws Exception {
+        var p1 = new Paciente();
+        p1.setCodigo(1);
+        p1.setEmail("jose@norton.net.br");
+        p1.setNome("Jose da Silva");
+
+        var m1 = new Medico();
+        m1.setCrm("234234234");
+        m1.setEspecialidade("Geriatra");
+        m1.setNome("Maria Antonieta");
+        m1.setTelefone("2344-2344");
+        m1.setSenha("123");
+
+        var a1 = new Agenda();
+        a1.setData("01/04/2026");
+        a1.setHora("10:20");
+        a1.setMedico(m1);
+        a1.setPaciente(p1);
+
+        return a1;
     }
 }

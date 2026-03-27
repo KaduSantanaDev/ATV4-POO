@@ -1,60 +1,28 @@
 package com.fatec.ads;
 
-public class Medico {
-    String nome;
-    String crm;
-    String telefone;
-    String especialidade;
-    String senha;
+public class Medico extends Funcionario {
+    private String crm;
+    private String especialidade;
 
-    public void acessar(){}
-
-    public String getNome() {
-        return nome;
+    public Medico() {
+        super();
     }
 
-    public void setNome(String nome) {
-        try {
-            if (nome == null || nome.isBlank()) {
-                throw new Exception("Nome inválido");
-            }
-            this.nome = nome;
-        } catch (Exception e) {
-            this.nome = "Não informado";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
+    public Medico(String nome, String crm, String telefone, String especialidade, String senha) {
+        super(nome, telefone, senha);
+        this.crm = crm;
+        this.especialidade = especialidade;
     }
 
     public String getCrm() {
         return crm;
     }
 
-    public void setCrm(String crm) {
-        try {
-            if (crm == null || crm.isBlank()) {
-                throw new Exception("CRM inválido");
-            }
-            this.crm = crm;
-        } catch (Exception e) {
-            this.crm = "000000";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
+    public void setCrm(String crm) throws Exception {
+        if (crm == null || crm.length() < 7) {
+            throw new Exception("Crm obrigatorio !");
         }
-    }
-
-    public String getTelefone() {
-        return telefone;
-    }
-
-    public void setTelefone(String telefone) {
-        try {
-            if (telefone == null || telefone.isBlank()) {
-                throw new Exception("Telefone inválido");
-            }
-            this.telefone = telefone;
-        } catch (Exception e) {
-            this.telefone = "(00)0000-0000";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
+        this.crm = crm;
     }
 
     public String getEspecialidade() {
@@ -62,70 +30,32 @@ public class Medico {
     }
 
     public void setEspecialidade(String especialidade) {
-        try {
-            if (especialidade == null || especialidade.isBlank()) {
-                throw new Exception("Especialidade inválida");
-            }
-            this.especialidade = especialidade;
-        } catch (Exception e) {
-            this.especialidade = "Clínico Geral";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
+        this.especialidade = especialidade;
     }
 
-    public String getSenha() {
-        return senha;
-    }
-
-    public void setSenha(String senha) {
-        try {
-            if (senha == null || senha.isBlank()) {
-                throw new Exception("Senha inválida");
-            }
-            this.senha = senha;
-        } catch (Exception e) {
-            this.senha = "1234";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
-    }
-
-    public Medico(String nome, String crm, String telefone, String especialidade, String senha) {
-        try {
-            setNome(nome);
-            setCrm(crm);
-            setTelefone(telefone);
-            setEspecialidade(especialidade);
-            setSenha(senha);
-        } catch (Exception e) {
-            this.nome = "Não informado";
-            this.crm = "000000";
-            this.telefone = "(00)0000-0000";
-            this.especialidade = "Clínico Geral";
-            this.senha = "1234";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
-    }
-
-    public Medico() {
-        try {
-            this.nome = "Não informado";
-            this.crm = "000000";
-            this.telefone = "(00)0000-0000";
-            this.especialidade = "Clínico Geral";
-            this.senha = "1234";
-        } catch (Exception e) {
-            this.nome = "Não informado";
-            this.crm = "000000";
-            this.telefone = "(00)0000-0000";
-            this.especialidade = "Clínico Geral";
-            this.senha = "1234";
-            System.out.println("Ocorreu uma exceção – Valores padrões definidos");
-        }
-    }
-
+    @Override
     public void mostrar() {
-        var s = "Medico [getNome()=" + getNome() + ", getCrm()=" + getCrm() + ", getTelefone()=" + getTelefone()
-                + ", getEspecialidade()=" + getEspecialidade() + ", getSenha()=" + getSenha() + "]";
-        System.out.println(s);
+        System.out.println("Medico [getNome()=" + getNome() +
+                ", getCrm()=" + getCrm() +
+                ", getTelefone()=" + getTelefone() +
+                ", getEspecialidade()=" + getEspecialidade() +
+                ", getSenha()=" + getSenha() + "]");
+    }
+
+    public void realizarConsulta(Agenda agenda) throws Exception {
+        var c1 = new Consulta();
+        c1.setData(agenda.getData());
+        c1.setHora(agenda.getHora());
+        c1.setMedico(agenda.getMedico());
+        c1.setPaciente(agenda.getPaciente());
+        c1.setMotivo("Dor abdominal");
+        c1.setHistorico("Apresenta dores na região do estômago, possível gastrite");
+
+        var e1 = new Exame("01/04/2026", "Exame de sangue");
+        c1.getExames().add(e1);
+        c1.getExames().add(new Exame("01/04/2026", "Endoscopia"));
+        c1.getReceitas().add(new Receita("01/04/2026", "Buscopan"));
+
+        c1.mostrar();
     }
 }
